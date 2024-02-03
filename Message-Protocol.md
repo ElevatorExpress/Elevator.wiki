@@ -4,8 +4,7 @@ Mentioned classes
 * [Message Buffers](#mBuffer)
 * [Floor Messages](#fMessage)
 * [Elevator Messages](#eMessage)
-* [Floor Signal](#fSignal)
-* [Elevator Signal](#eSignal)
+* [Signal](#Signal)
 
 ## <a name="mBuffer"></a> Message Buffers
 
@@ -26,7 +25,7 @@ Floor messages are created as follows:
 
 ```kotlin
 FloorMessageFactory<T> factory = new FloorMessageFactory<T>();
-FloorMessage<T> floorMessage = factory.createFloorMessage(String floorID, Map<String, T> data, FloorSignal signal);
+FloorMessage<T> floorMessage = factory.createFloorMessage(String floorID, Map<String, T> data, Signal signal);
 ```
 
 The `data` parameter of the create method must have its generic type `T` be a `String` and at least contain to the following structure:
@@ -49,7 +48,7 @@ Elevator messages are created as follows:
 
 ```kotlin
 ElevatorMessageFactory<T> factory = new ElevatorMessageFactory<T>();
-ElevatorMessage<T> elevatorMessage = factory.createElevatorMessage(String elevatorID, Map<String, T> data, ElevatorSignal signal);
+ElevatorMessage<T> elevatorMessage = factory.createElevatorMessage(String elevatorID, Map<String, T> data, Signal signal);
 ```
 
 The `data` parameter of the create method must have its generic type `T` be `FloorMessage` and at least contain the following structure:
@@ -62,19 +61,11 @@ Elevator Messages are used when:
 * `Scheduler` sends messages to `Elevator`
 * `Scheduler` sends messages to `FloorSystem`
 
-## <a name="fSignal"></a> Floor Signal
-FloorSignal is an enum which contains the fields `WORK_REQ` and `EMERG`. This enum is used as a field inside a FloorMessage which is to be intepreted by the receiver of this message.
+## <a name="fSignal"></a> Signal
+Signal is an enum which contains the fields `WORK_REQ`, `EMERG`, `IDLE`, `WORKING`, `DONE`. This enum is used as a field inside a FloorMessage which is to be interpreted by the receiver of this message.
 ```kotlin
-public enum FloorSignal {
-    WORK_REQ, EMERG
-}
-```
-
-## <a name="eSignal"></a> Elevator Signal
-ElevatorSignal is an enum which contains the fields `IDLE`, `WORKING`, and `DONE`. This enum is used as a field inside an ElevatorMessage which is to be interpreted by the receiver of this message.
-```kotlin
-public enum ElevatorSignal {
-    IDLE, WORKING, DONE
+public enum Signal {
+    WORK_REQ, EMERG, IDLE, WORKING, DONE
 }
 ```
 
